@@ -4,7 +4,8 @@
   "description": "import mai",
   "main": "index.js",
   "scripts": {
-    "test": "lab -v -m 200000 test.js"
+    "test": "node --check index.js && node --check mai.routes.js && node --check mai.handlers.js && node --check test.js",
+    "test:integration": "lab -v -m 200000 test.js"
   },
   "author": "ted.jp.nivan@gmail.com",
   "license": "Apache-2.0",

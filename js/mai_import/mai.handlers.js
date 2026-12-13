@@ -1,4 +1,4 @@
-var Boom = require('boom');
+var Boom = require('@hapi/boom');
 var _= require('underscore');
 
 module.exports = function (server, conf) {

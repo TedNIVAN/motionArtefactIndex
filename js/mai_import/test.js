@@ -10,13 +10,28 @@ const request= require('request');
 const Promise = require('bluebird');
 
 const getConfigFile = function () {
- try {
-   // Try to load the user's personal configuration file
-   return require(process.cwd() + '/conf.my.json');
- } catch (e) {
-   // Else, read the default configuration file
-   return require(process.cwd() + '/conf.json');
- }
+  var conf;
+  try {
+    // Try to load the user's personal configuration file
+    conf = require(process.cwd() + '/conf.my.json');
+  } catch (e) {
+    // Else, read the default configuration file
+    conf = require(process.cwd() + '/conf.json');
+  }
+
+  // Prefer credentials and server URI from environment variables
+  conf.user = conf.user || {};
+  if (process.env.CLUSTERPOST_EMAIL) {
+    conf.user.email = process.env.CLUSTERPOST_EMAIL;
+  }
+  if (process.env.CLUSTERPOST_PASSWORD) {
+    conf.user.password = process.env.CLUSTERPOST_PASSWORD;
+  }
+  if (process.env.CLUSTERPOST_URI) {
+    conf.url = process.env.CLUSTERPOST_URI;
+  }
+
+  return conf;
 }
 
 var conf = getConfigFile();

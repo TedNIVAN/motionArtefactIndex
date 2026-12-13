@@ -14,11 +14,10 @@ module.exports = function (server, conf) {
            },
       handler: handlers.mai.importQuantification, 
       validate: {
-        params: {
-          id: Joi.string().alphanum().required(),
-
-        }, 
-        query: false, 
+        params: Joi.object({
+          id: Joi.string().alphanum().required()
+        }),
+        query: false,
         payload: false
       },
       description: 'Proxy to the mai application'
